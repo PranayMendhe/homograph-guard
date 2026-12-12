@@ -129,6 +129,10 @@ const BENIGN_COMBINATIONS: ScriptName[][] = [
   ['Han', 'Hiragana', 'Katakana'],
   ['Han', 'Hangul'],
   ['Latin', 'Han'],
+  ['Latin', 'Hiragana'],
+  ['Latin', 'Katakana'],
+  ['Latin', 'Hangul'],
+  ['Latin', 'Han', 'Hiragana', 'Katakana'],
 ];
 
 export function isBenignScriptMix(scripts: Set<ScriptName>): boolean {

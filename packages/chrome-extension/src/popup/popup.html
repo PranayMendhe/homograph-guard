@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Homograph Guard</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <span class="logo">⛨</span>
+      <span class="brand">HOMOGRAPH GUARD</span>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="current" type="button">Current Tab</button>
+      <button class="tab" data-tab="manual" type="button">Manual Checker</button>
+      <button class="tab" data-tab="allowlist" type="button">Allowlist</button>
+    </nav>
+
+    <main>
+      <section id="panel-current" class="panel active">
+        <div id="current-loading" class="loading">Analyzing current tab…</div>
+        <div id="current-content" class="analysis" hidden></div>
+      </section>
+
+      <section id="panel-manual" class="panel">
+        <div class="manual-form">
+          <input id="manual-input" type="text" placeholder="Paste a URL or xn-- domain…" autocomplete="off" />
+          <button id="manual-check-btn" type="button">Analyze</button>
+        </div>
+        <div id="manual-result" class="analysis"></div>
+      </section>
+
+      <section id="panel-allowlist" class="panel">
+        <p class="allowlist-intro">Domains you've marked as trusted will never show a warning banner.</p>
+        <ul id="allowlist-items" class="allowlist-items"></ul>
+        <p id="allowlist-empty" class="allowlist-empty">No trusted domains yet.</p>
+      </section>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

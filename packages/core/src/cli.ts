@@ -47,9 +47,14 @@ export async function run(argv: string[]): Promise<number> {
   const args = argv.filter((a) => !a.startsWith('--'));
   const flags = new Set(argv.filter((a) => a.startsWith('--')));
 
-  if (flags.has('--help') || args.length === 0) {
+  if (flags.has('--help')) {
     printUsage();
-    return args.length === 0 ? 1 : 0;
+    return 0;
+  }
+
+  if (args.length === 0) {
+    printUsage();
+    return 1;
   }
 
   const target = args[0];
