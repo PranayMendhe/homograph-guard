@@ -1,0 +1,25 @@
+{
+  "name": "homograph-guard-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Monorepo for the homograph-guard npm package and Chrome extension",
+  "workspaces": [
+    "packages/core",
+    "packages/chrome-extension"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present && node scripts/zip-extension.mjs",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "tsc -p packages/core/tsconfig.json && tsc -p packages/chrome-extension/tsconfig.json",
+    "pack:core": "cd packages/core && npm pack --dry-run",
+    "shots": "node scripts/screenshots.mjs",
+    "zip:extension": "node scripts/zip-extension.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0",
+    "typescript": "^5.6.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
